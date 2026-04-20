@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Local secrets — do NOT commit real API keys
+config/llm.yaml
+.env
+.env.*
+
+# Model weights / large artefacts
+models/qwen3_7b/*
+!models/qwen3_7b/.gitkeep
+models/graphormer/*
+!models/graphormer/.gitkeep
+
+# Outputs
+outputs/
+*.ssckg.json

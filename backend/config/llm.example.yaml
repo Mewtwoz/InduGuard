@@ -1,0 +1,60 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# LLM provider configuration for the Semantic Lifting (Reflexive Prompting) loop.
+#
+# Copy this file to `config/llm.yaml` and edit the fields to point at the
+# provider you want to use.  The active profile is chosen by the top-level
+# `active` key; every profile below it is an OpenAI-compatible endpoint.
+#
+# Precedence (highest wins):
+#   1. Explicit kwargs passed to TeacherModel(...)
+#   2. Values in the profile selected by `active`
+#   3. Environment variable named by `api_key_env`
+#   4. Built-in defaults in TeacherModel
+#
+# Any unknown key is ignored, so it is safe to keep several profiles around
+# and just flip `active` to switch providers.
+# ─────────────────────────────────────────────────────────────────────────────
+
+active: deepseek          # one of the profile names below
+
+profiles:
+
+  deepseek:
+    api_base: "https://api.deepseek.com/v1"
+    api_key: ""                         # paste key here OR leave blank + use env
+    api_key_env: "DEEPSEEK_API_KEY"
+    model: "deepseek-chat"              # or "deepseek-reasoner"
+    temperature: 0.1
+    max_tokens: 2048
+
+  openai:
+    api_base: "https://api.openai.com/v1"
+    api_key: ""
+    api_key_env: "OPENAI_API_KEY"
+    model: "gpt-4o-mini"
+    temperature: 0.1
+    max_tokens: 2048
+
+  qwen:                                  # Alibaba DashScope OpenAI-compat
+    api_base: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key: ""
+    api_key_env: "DASHSCOPE_API_KEY"
+    model: "qwen2.5-72b-instruct"
+    temperature: 0.1
+    max_tokens: 2048
+
+  moonshot:
+    api_base: "https://api.moonshot.cn/v1"
+    api_key: ""
+    api_key_env: "MOONSHOT_API_KEY"
+    model: "moonshot-v1-32k"
+    temperature: 0.1
+    max_tokens: 2048
+
+  local:                                 # vLLM / Ollama / llama.cpp OpenAI shim
+    api_base: "http://localhost:8000/v1"
+    api_key: "EMPTY"                     # most local servers accept any string
+    api_key_env: ""
+    model: "Qwen2.5-7B-Instruct"
+    temperature: 0.1
+    max_tokens: 2048

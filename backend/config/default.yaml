@@ -1,0 +1,68 @@
+# SCAA default configuration
+pipeline:
+  device: "cuda"            # "cuda" | "cpu"
+  batch_size: 32
+  output_dir: "outputs/"
+
+# ── Module 1: CPG Extraction ──────────────────────────────────────────────────
+cpg:
+  joern_host: "localhost"
+  joern_port: 8080
+  joern_timeout: 120        # seconds per binary
+  max_nodes: 200000         # skip binaries exceeding this
+  r2_timeout: 30
+
+# ── Module 2: Semantic Lifting ────────────────────────────────────────────────
+semantic:
+  # LLM URL + API key live in their own file for easy provider swapping.
+  # Edit `config/llm.yaml` (copy of `config/llm.example.yaml`) to change model.
+  llm_config: "config/llm.yaml"
+  llm_profile: null                        # null = use the file's `active` key
+
+  # --- Legacy inline keys (still honoured if llm_config is missing) ----------
+  teacher_model: "deepseek-chat"
+  teacher_api_base: "https://api.deepseek.com/v1"
+  teacher_api_key_env: "DEEPSEEK_API_KEY"
+  student_model_path: "models/qwen3_7b/"  # empty folder = large file placeholder
+  student_load_in_4bit: true
+  qlora_rank: 16
+  qlora_alpha: 32
+  learning_rate: 2.0e-4
+  train_epochs: 5
+  golden_set_path: "data/golden_set.jsonl"
+  evr_threshold: 0.10       # empirical violation rate budget
+
+# ── Module 3: SSCKG Construction ──────────────────────────────────────────────
+ssckg:
+  dbscan_eps: 0.30
+  dbscan_min_samples: 2
+  sbert_model: "all-MiniLM-L6-v2"
+  relation_weights:          # w_vu per relation type (Table 1 in paper)
+    taints: 1.0
+    reaches: 0.9
+    vulnerable_to: 1.0
+    reads_from: 0.5
+    writes_to: 0.6
+    calls: 0.3
+    depends_on: 0.3
+    imports: 0.2
+
+# ── Module 4: Graphormer ───────────────────────────────────────────────────────
+graphormer:
+  hidden_dim: 256
+  num_layers: 6
+  num_heads: 8
+  dropout: 0.1
+  max_path_distance: 20     # spatial bias clamp
+  beta: 0.15                # PageRank damping factor (Eq. 7)
+  checkpoint_dir: "models/graphormer/"
+
+# ── Module 5: APT Fingerprinting ──────────────────────────────────────────────
+apt:
+  fingerprint_dir: "data/apt_fingerprints/"
+  tau_apt: 0.72             # default; overridden by Youden-J grid search
+  fpr_budget: 0.05          # ≤5% FPR requirement
+  alert_severity_map:
+    high: 0.85
+    medium: 0.72
+    low: 0.60

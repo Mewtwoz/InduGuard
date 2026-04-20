@@ -1,0 +1,44 @@
+# Core graph & ML
+torch>=2.2.0
+torch-geometric>=2.5.0
+networkx>=3.2
+numpy>=1.26
+scipy>=1.12
+
+# Transformers & LLM
+transformers>=4.41.0
+peft>=0.11.0          # QLoRA
+bitsandbytes>=0.43.0  # 4-bit quantisation
+accelerate>=0.30.0
+sentence-transformers>=2.7.0
+openai>=1.25.0        # DeepSeek-v3 via OpenAI-compat API
+
+# Clustering & sklearn
+scikit-learn>=1.4.0
+
+# Binary analysis
+r2pipe>=1.8.0         # radare2 scripting
+capstone>=5.0.1       # disassembly
+
+# Joern CPG client
+requests>=2.31.0
+websocket-client>=1.7.0
+
+# Data handling
+pydantic>=2.6.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+pandas>=2.2.0
+
+# Evaluation
+matplotlib>=3.8.0
+seaborn>=0.13.0
+
+# REST API server
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9   # file uploads
+
+# Dev / test
+pytest>=8.1.0
+pytest-cov>=5.0.0

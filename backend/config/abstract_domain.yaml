@@ -1,0 +1,73 @@
+# Three-tier ICS Abstract Domain  (§3.2, Figure 2 in paper)
+# Derived from MITRE ATT&CK for ICS matrix
+#
+# Structure: Tier1 → Tier2 → Tier3 (risk-qualified)
+# Partial order ⊑ follows containment: Tier3 ⊑ Tier2 ⊑ Tier1 ⊑ ⊤
+
+top: "Unknown_Behavior"
+
+tiers:
+  Network:
+    Socket_Init:
+      - Unauthenticated_Socket_Init
+      - Cleartext_Socket_Init
+    Protocol_Parse:
+      - Unbounded_Protocol_Parse
+      - Malformed_Packet_Parse
+    DNS_Resolve:
+      - Covert_DNS_Resolve
+    Raw_Send:
+      - Exfil_Raw_Send
+    Raw_Recv:
+      - Oversized_Raw_Recv
+
+  Memory:
+    Buffer_Alloc:
+      - Unbounded_Buffer_Alloc
+      - Heap_Spray_Alloc
+    Buffer_Copy:
+      - Overflow_Buffer_Copy
+      - Off_By_One_Copy
+    Pointer_Deref:
+      - Null_Deref
+      - UAF_Deref
+    Integer_Op:
+      - Signedness_Integer_Op
+      - Wraparound_Integer_Op
+
+  Hardware_PLC:
+    Register_Read:
+      - Unauthenticated_Register_Read
+    Coil_Write:
+      - Unauthenticated_Coil_Write
+      - Safety_Override_Coil_Write
+    Firmware_Update:
+      - Unsigned_Firmware_Update
+      - Downgrade_Firmware_Update
+    Watchdog_Control:
+      - Disabled_Watchdog_Control
+    DMA_Transfer:
+      - Rogue_DMA_Transfer
+
+  FileSystem:
+    File_Read:
+      - Sensitive_File_Read
+    File_Write:
+      - Privileged_File_Write
+    Path_Resolve:
+      - Traversal_Path_Resolve
+    Config_Parse:
+      - Injection_Config_Parse
+
+  Cryptography:
+    Key_Generate:
+      - Weak_Key_Generate
+      - Hardcoded_Key_Generate
+    Cipher_Op:
+      - Deprecated_Cipher_Op
+      - ECB_Mode_Cipher_Op
+    PRNG_Sample:
+      - Seeded_PRNG_Sample
+      - Predictable_PRNG_Sample
+    Cert_Verify:
+      - Skipped_Cert_Verify
